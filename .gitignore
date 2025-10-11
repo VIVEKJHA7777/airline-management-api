@@ -1,0 +1,5 @@
+Notes
+.env
+node_modules/
+combined.log
+package-lock.json
