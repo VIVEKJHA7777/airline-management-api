@@ -3,3 +3,4 @@ Notes
 node_modules/
 combined.log
 package-lock.json
+src/config/config.json
