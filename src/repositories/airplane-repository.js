@@ -9,5 +9,4 @@ class AirplaneRepository extends CrudRepository {
 
   //async somerawquery(){}
 }
-
 module.exports = AirplaneRepository;
