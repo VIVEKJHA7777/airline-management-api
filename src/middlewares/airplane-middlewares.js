@@ -14,6 +14,18 @@ function validateCreateRequest(req,res,next){
   next();
 }
 
+function validateUpdateRequest(req,res,next){
+  if(req.body === undefined){
+    ErrorResponse.message = 'Something went wrong, No Data found to update'
+    ErrorResponse.error = new AppError('Not any data found to update', StatusCodes.NOT_FOUND);
+    return res
+             .status(StatusCodes.NOT_FOUND)
+             .json(ErrorResponse);
+  }
+  next();
+}
+
 module.exports = {
-  validateCreateRequest
+  validateCreateRequest,
+  validateUpdateRequest
 }

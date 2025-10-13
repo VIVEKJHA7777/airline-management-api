@@ -62,9 +62,31 @@ try{
   }
 }
 
+async function updateAirplane(id,modelNumber,capacity){
+  try{
+      const updateData = {};
+
+      if(modelNumber!=undefined) updateData.modelNumber = modelNumber;
+      if(capacity!=undefined) updateData.capacity = capacity;
+
+      console.log(updateData);
+
+      const response = await airplaneRepository.update(id,updateData);
+      return response
+  }
+  catch(error){
+    Logger.error(error);
+    if(error.statusCode === StatusCodes.NOT_FOUND){
+      throw new AppError('The airplane you requested to update is not present',error.statusCode);
+    }
+    throw new AppError('Cannot update data of the airplane',StatusCodes.INTERNAL_SERVER_ERROR);
+  }
+}
+
 module.exports = {
   createAirplane,
   getAirplanes,
   getAirplane,
-  destroyAirplane
+  destroyAirplane,
+  updateAirplane
 }
