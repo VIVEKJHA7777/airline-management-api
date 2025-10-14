@@ -30,6 +30,21 @@ async function createCity(data){
     }
 }
 
+async function destroyCity(id){
+try{
+    const response = await cityRepository.destroy(id);
+    return response;
+  }
+  catch(error){
+    Logger.error(error);
+    if(error.statusCode === StatusCodes.NOT_FOUND){
+      throw new AppError('The City you requested to delete is not present',error.statusCode);
+    }
+    throw new AppError('Cannot fetch data of the City',StatusCodes.INTERNAL_SERVER_ERROR);
+  }
+}
+
 module.exports = {
-  createCity
+  createCity,
+  destroyCity
 }

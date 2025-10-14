@@ -18,9 +18,9 @@ router.post('/',
 //       AirplaneController.getAirplane
 //     );
 
-// router.delete('/:id',
-//       AirplaneController.destroyAirplane
-//     );
+router.delete('/:id',
+      CityController.destroyCity
+    );
 
 // router.patch('/:id',
 //       AirplaneMiddlewares.validateUpdateRequest,
