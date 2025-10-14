@@ -12,6 +12,7 @@ async function createCity(req,res){
     const city = await CityService.createCity({
       name: req.body.name,
     });
+    console.log('after city service calad in controller')
     SuccessResponse.data = city;
     return res
             .status(StatusCodes.CREATED)

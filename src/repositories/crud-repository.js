@@ -8,6 +8,7 @@ class CrudRepository {
   }
 
   async create(data){
+    console.log('it  crud run');
       const response = await this.model.create(data);
       return response;
   }
