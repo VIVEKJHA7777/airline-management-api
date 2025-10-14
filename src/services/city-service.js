@@ -44,7 +44,26 @@ try{
   }
 }
 
+async function updateCity(id,name){
+  try{
+    const updateData = {};
+    if(name!=undefined) updateData.name = name;
+    console.log(updateData)
+    const response = await cityRepository.update(id,updateData);
+    console.log(response);
+    return response;
+  }
+  catch(error){
+    Logger.error(error);
+    if(error.statusCode === StatusCodes.NOT_FOUND){
+      throw new AppError('The City you requested to update is not present',error.statusCode);
+    }
+    throw new AppError('Cannot update data of the City',StatusCodes.INTERNAL_SERVER_ERROR);
+  }
+}
+
 module.exports = {
   createCity,
-  destroyCity
+  destroyCity,
+  updateCity
 }

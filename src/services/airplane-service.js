@@ -69,8 +69,6 @@ async function updateAirplane(id,modelNumber,capacity){
       if(modelNumber!=undefined) updateData.modelNumber = modelNumber;
       if(capacity!=undefined) updateData.capacity = capacity;
 
-      console.log(updateData);
-
       const response = await airplaneRepository.update(id,updateData);
       return response
   }

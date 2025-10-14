@@ -92,7 +92,6 @@ async function destroyAirplane(req,res){
 async function updateAirplane(req,res) {
   try{
     const { modelNumber,capacity } = req.body;
-    console.log(capacity);
     const response = await AirplaneService.updateAirplane(req.params.id,modelNumber,capacity);
     SuccessResponse.data = response;
     return res

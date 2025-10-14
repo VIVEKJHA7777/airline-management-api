@@ -22,9 +22,9 @@ router.delete('/:id',
       CityController.destroyCity
     );
 
-// router.patch('/:id',
-//       AirplaneMiddlewares.validateUpdateRequest,
-//       AirplaneController.updateAirplane
-//     );
+router.patch('/:id',
+      CityMiddlewares.validateCreateRequest,
+      CityController.updateCity
+    );
 
 module.exports = router;
